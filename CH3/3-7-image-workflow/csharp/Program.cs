@@ -12,22 +12,19 @@ string model = Environment.GetEnvironmentVariable("OPENAI_MODEL") ?? "gpt-5.6-lu
 string projectDirectory = FindProjectDirectory("Chapter37.csproj");
 string imagePath = Path.GetFullPath(Path.Combine(
     projectDirectory,
-    "../../../../assets/dashboard-input.png"));
+    "../../../assets/dashboard-input.png"));
 string generatedPath = Path.Combine(projectDirectory, "dashboard-generated.png");
 string editedPath = Path.Combine(projectDirectory, "dashboard-edited.png");
 
 string FindProjectDirectory(string projectFile)
 {
-    foreach (string start in new[] { Directory.GetCurrentDirectory(), AppContext.BaseDirectory })
+    for (DirectoryInfo? directory = new(AppContext.BaseDirectory);
+         directory is not null;
+         directory = directory.Parent)
     {
-        DirectoryInfo? directory = new(start);
-        while (directory is not null)
+        if (File.Exists(Path.Combine(directory.FullName, projectFile)))
         {
-            if (File.Exists(Path.Combine(directory.FullName, projectFile)))
-            {
-                return directory.FullName;
-            }
-            directory = directory.Parent;
+            return directory.FullName;
         }
     }
     throw new DirectoryNotFoundException($"找不到 {projectFile} 所在的專案資料夾。");

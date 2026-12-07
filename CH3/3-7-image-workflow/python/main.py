@@ -39,7 +39,7 @@ def run_image_request(operation):
 load_dotenv()
 client = OpenAI(max_retries=2)
 model = os.getenv("OPENAI_MODEL", "gpt-5.6-luna")
-root = Path(__file__).resolve().parents[4]
+root = Path(__file__).resolve().parents[3]
 image_path = root / "assets" / "dashboard-input.png"
 generated_path = Path(__file__).with_name("dashboard-generated.png")
 edited_path = Path(__file__).with_name("dashboard-edited.png")

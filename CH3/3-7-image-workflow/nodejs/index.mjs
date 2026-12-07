@@ -33,7 +33,7 @@ async function runImageRequest(operation) {
 const client = new OpenAI({ maxRetries: 2 });
 const model = process.env.OPENAI_MODEL ?? "gpt-5.6-luna";
 const dirname = path.dirname(fileURLToPath(import.meta.url));
-const root = path.resolve(dirname, "../../../..");
+const root = path.resolve(dirname, "../../..");
 const imagePath = path.join(root, "assets", "dashboard-input.png");
 const generatedPath = path.join(dirname, "dashboard-generated.png");
 const editedPath = path.join(dirname, "dashboard-edited.png");
